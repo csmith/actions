@@ -59,7 +59,10 @@ func TestParseVersions(t *testing.T) {
 				"invalid",
 				"v2.1.0-rc1+abc123",
 			},
-			expected: []string{"1.0.0", "2.0.0"},
+			expected: []string{
+				"1.0.0",
+				"2.0.0",
+			},
 		},
 	}
 

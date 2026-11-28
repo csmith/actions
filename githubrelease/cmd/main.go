@@ -13,7 +13,11 @@ var (
 	repo      = flag.String("repo", "", "Repository to create release in")
 	changelog = flag.String("changelog", "src/CHANGELOG.md", "Path to the CHANGELOG to use for release notes")
 	debug     = flag.Bool("debug", false, "Enable debug logging")
-	assets    = flag.String("assets", "", "Comma-separated list of file paths or glob patterns to attach to the release")
+	assets    = flag.String(
+		"assets",
+		"",
+		"Comma-separated list of file paths or glob patterns to attach to the release",
+	)
 )
 
 func main() {

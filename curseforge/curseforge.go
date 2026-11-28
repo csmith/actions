@@ -103,7 +103,10 @@ func extractVersion(path string) (string, error) {
 	name = strings.TrimSuffix(name, ".zip")
 	idx := strings.LastIndex(name, "-")
 	if idx < 0 {
-		return "", fmt.Errorf("cannot extract version from filename %q: expected modname-version.zip", filepath.Base(path))
+		return "", fmt.Errorf(
+			"cannot extract version from filename %q: expected modname-version.zip",
+			filepath.Base(path),
+		)
 	}
 	return name[idx+1:], nil
 }
