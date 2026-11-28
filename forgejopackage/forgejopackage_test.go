@@ -208,6 +208,7 @@ func TestRun_iosManifest(t *testing.T) {
 		map[string]any{
 			"CFBundleIdentifier":         "com.example.widget",
 			"CFBundleShortVersionString": "2.0",
+			"CFBundleVersion":            "417",
 			"CFBundleName":               "Widget",
 			"CFBundleDisplayName":        "Widget <Pro>",
 		},
@@ -244,7 +245,7 @@ func TestRun_iosManifest(t *testing.T) {
 		t,
 		map[string]string{
 			"bundle-identifier": "com.example.widget",
-			"bundle-version":    "2.0",
+			"bundle-version":    "417",
 			"kind":              "software",
 			"title":             "Widget <Pro>",
 		},
@@ -259,9 +260,9 @@ func TestRun_iosManifestFallsBackToBundleName(t *testing.T) {
 		ctx,
 		"w.ipa",
 		map[string]any{
-			"CFBundleIdentifier":         "com.example.widget",
-			"CFBundleShortVersionString": "2.0",
-			"CFBundleName":               "Widget",
+			"CFBundleIdentifier": "com.example.widget",
+			"CFBundleVersion":    "417",
+			"CFBundleName":       "Widget",
 		},
 		plist.XMLFormat,
 	)

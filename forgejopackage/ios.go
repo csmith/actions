@@ -34,7 +34,7 @@ func readIPA(file string) (*iosApp, error) {
 func readInfoPlist(f *zip.File) (*iosApp, error) {
 	type infoPlist struct {
 		BundleID    string `plist:"CFBundleIdentifier"`
-		Version     string `plist:"CFBundleShortVersionString"`
+		Version     string `plist:"CFBundleVersion"`
 		DisplayName string `plist:"CFBundleDisplayName"`
 		Name        string `plist:"CFBundleName"`
 	}
