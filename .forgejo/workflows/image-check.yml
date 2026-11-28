@@ -72,3 +72,9 @@ jobs:
     runs-on: docker
     with:
       dockerfile: curseforge/Dockerfile
+
+  forgejopackage:
+    uses: meta/workflows/.forgejo/workflows/image-test.yml@master
+    runs-on: docker
+    with:
+      dockerfile: forgejopackage/Dockerfile

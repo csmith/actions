@@ -98,3 +98,11 @@ jobs:
     with:
       dockerfile: curseforge/Dockerfile
       image: public/actions/curseforge
+
+  forgejopackage:
+    uses: meta/workflows/.forgejo/workflows/image-build.yml@master
+    runs-on: docker
+    secrets: inherit
+    with:
+      dockerfile: forgejopackage/Dockerfile
+      image: public/actions/forgejopackage

@@ -18,13 +18,17 @@ type Context struct {
 	HeadRepository string
 	Ref            string
 	HeadRef        string
+	DefaultBranch  string
 	SHA            string
 	OutputFile     string
 	PathFile       string
 	EnvFile        string
 }
 
-type pullRequestEvent struct {
+type event struct {
+	Repository struct {
+		DefaultBranch string `json:"default_branch"`
+	} `json:"repository"`
 	PullRequest struct {
 		Head struct {
 			Repo struct {
@@ -128,16 +132,15 @@ func contextFromEnv(prefix string) (*Context, error) {
 		EnvFile:    lookupEnv(prefix, "ENV"),
 	}
 
-	eventName := lookupEnv(prefix, "EVENT_NAME")
-	if eventName == "pull_request" {
-		eventPath := lookupEnv(prefix, "EVENT_PATH")
-		if eventPath != "" {
-			headRepo, headRef, err := parsePullRequestEvent(eventPath)
-			if err != nil {
-				slog.Warn("Failed to parse pull request event, using base repository", "error", err)
-			} else {
-				ctx.HeadRepository = headRepo
-				ctx.HeadRef = headRef
+	if eventPath := lookupEnv(prefix, "EVENT_PATH"); eventPath != "" {
+		ev, err := parseEvent(eventPath)
+		if err != nil {
+			slog.Warn("Failed to parse event payload", "error", err)
+		} else {
+			ctx.DefaultBranch = ev.Repository.DefaultBranch
+			if lookupEnv(prefix, "EVENT_NAME") == "pull_request" {
+				ctx.HeadRepository = ev.PullRequest.Head.Repo.FullName
+				ctx.HeadRef = ev.PullRequest.Head.Ref
 			}
 		}
 	}
@@ -150,16 +153,16 @@ func lookupEnv(prefix, key string) string {
 	return val
 }
 
-func parsePullRequestEvent(path string) (headRepo, headRef string, err error) {
+func parseEvent(path string) (*event, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
-		return "", "", fmt.Errorf("failed to read event file: %w", err)
+		return nil, fmt.Errorf("failed to read event file: %w", err)
 	}
 
-	var event pullRequestEvent
-	if err := json.Unmarshal(data, &event); err != nil {
-		return "", "", fmt.Errorf("failed to parse event JSON: %w", err)
+	ev := &event{}
+	if err := json.Unmarshal(data, ev); err != nil {
+		return nil, fmt.Errorf("failed to parse event JSON: %w", err)
 	}
 
-	return event.PullRequest.Head.Repo.FullName, event.PullRequest.Head.Ref, nil
+	return ev, nil
 }

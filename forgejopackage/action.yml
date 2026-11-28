@@ -1,0 +1,50 @@
+name: "Forgejo Package"
+description: "Publish files to Forgejo's package registry"
+runs:
+  using: "docker"
+  image: "docker://git.yak-wall.ts.net/public/actions/forgejopackage:dev"
+  args:
+    - -type=${{ inputs.type }}
+    - -files=${{ inputs.files }}
+    - -owner=${{ inputs.owner }}
+    - -repository=${{ inputs.repository }}
+    - -name=${{ inputs.name }}
+    - -version=${{ inputs.version }}
+    - -ios-manifest=${{ inputs.ios-manifest }}
+    - -debug=${{ inputs.debug }}
+  env:
+    TOKEN: ${{ inputs.token }}
+inputs:
+  token:
+    description: "Token to use to authenticate to the package registry"
+    required: true
+  type:
+    description: "Package type: arch or generic"
+    required: true
+  files:
+    description: "Comma-separated list of file paths or glob patterns to publish"
+    required: true
+  owner:
+    description: "Owner of the package (default packages)"
+    required: false
+    default: ""
+  repository:
+    description: "For arch packages, the repository to publish to (default main)"
+    required: false
+    default: ""
+  name:
+    description: "For generic packages, the package name (default the repository's name)"
+    required: false
+    default: ""
+  version:
+    description: "For generic packages, the version: by default v* tags publish their version and the default branch publishes dev"
+    required: false
+    default: ""
+  ios-manifest:
+    description: "For generic packages, the name of a signed .ipa in files to publish an over-the-air install manifest for"
+    required: false
+    default: ""
+  debug:
+    description: "Enable debug logging"
+    required: false
+    default: "false"
