@@ -5,7 +5,7 @@ COPY . .
 
 RUN --mount=type=cache,target=/go/pkg/mod go build -o /action ./dockerpush/cmd;
 
-FROM quay.io/skopeo/stable:v1.22.3
+FROM quay.io/skopeo/stable:v1.24.1
 
 COPY --from=build /action /action
 
