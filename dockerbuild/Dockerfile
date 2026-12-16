@@ -7,7 +7,8 @@ RUN --mount=type=cache,target=/go/pkg/mod go build -o /action ./dockerbuild/cmd;
 
 FROM quay.io/buildah/stable:v1.43.5
 
-RUN sed -i 's/short-name-mode = "enforcing"/short-name-mode = "disabled"/g' /etc/containers/registries.conf
+RUN mkdir -p /etc/containers/registries.conf.d \
+    && echo 'short-name-mode = "disabled"' > /etc/containers/registries.conf.d/99-short-name-mode.conf
 
 COPY --from=build /action /action
 
